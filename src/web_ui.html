@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ruspring — Spring Boot Initializr</title>
+<style>
+  :root {
+    --bg: #0f1419;
+    --panel: #161d26;
+    --panel2: #1c2530;
+    --border: #2a3644;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --green: #6db33f;
+    --green-hover: #7ec84d;
+    --danger: #f85149;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+    border-bottom: 1px solid var(--border);
+    background: var(--panel);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; }
+  .badge {
+    background: var(--green);
+    color: #091105;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .meta-bar { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; color: var(--muted); }
+  main {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 20px;
+    max-width: 1360px;
+    margin: 20px auto;
+    padding: 0 20px 80px;
+  }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  h2 { font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--green); margin-bottom: 12px; }
+  .radio-group { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .chip {
+    border: 1px solid var(--border);
+    background: var(--panel2);
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    transition: all 0.12s;
+  }
+  .chip.active { background: var(--green); color: #091105; border-color: var(--green); font-weight: 600; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .field { margin-bottom: 12px; }
+  label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+  input[type="text"], select {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+  }
+  input:focus, select:focus { outline: none; border-color: var(--green); }
+  .dep-list {
+    max-height: 410px;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-top: 10px;
+  }
+  .dep-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .dep-item:hover { background: var(--panel2); }
+  .dep-item.selected { background: rgba(109, 179, 63, 0.14); border-left: 3px solid var(--green); }
+  .dep-name { font-weight: 600; font-size: 0.9rem; }
+  .dep-group { font-size: 0.72rem; color: var(--green); background: rgba(109,179,63,0.12); padding: 2px 6px; border-radius: 4px; }
+  .dep-desc { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+  .selected-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(109,179,63,0.18); border: 1px solid var(--green);
+    color: var(--text); font-size: 0.8rem; padding: 3px 8px; border-radius: 99px;
+  }
+  .pill button { background: none; border: none; color: var(--text); cursor: pointer; font-weight: bold; }
+  .actions {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: var(--panel); border-top: 1px solid var(--border);
+    padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  .btn {
+    padding: 9px 18px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--panel2); color: var(--text); font-weight: 600; cursor: pointer; font-size: 0.9rem;
+  }
+  .btn-primary { background: var(--green); color: #091105; border-color: var(--green); }
+  .btn-primary:hover { background: var(--green-hover); }
+  .btn:hover { filter: brightness(1.08); }
+  .status { font-size: 0.86rem; color: var(--muted); }
+  .modal {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.72);
+    align-items: center; justify-content: center; padding: 20px; z-index: 50;
+  }
+  .modal.open { display: flex; }
+  .modal-box {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    width: min(1000px, 95vw); height: 78vh; display: flex; flex-direction: column; overflow: hidden;
+  }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+  .modal-body { display: grid; grid-template-columns: 280px 1fr; flex: 1; overflow: hidden; }
+  .file-tree { border-right: 1px solid var(--border); overflow-y: auto; padding: 8px; }
+  .file-btn { display: block; width: 100%; text-align: left; background: none; border: none; color: var(--text); padding: 6px 8px; border-radius: 6px; cursor: pointer; font-size: 0.82rem; font-family: monospace; }
+  .file-btn.active, .file-btn:hover { background: var(--panel2); color: var(--green); }
+  pre { padding: 14px; overflow: auto; font-size: 0.82rem; background: var(--bg); margin: 0; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="badge">ruspring</span>
+    <span>Spring Boot Initializr</span>
+  </div>
+  <div class="meta-bar">
+    <span id="metaSource">Loading metadata...</span>
+    <button class="btn" onclick="syncMetadata()">Sync start.spring.io</button>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Project</h2>
+    <div class="radio-group" id="buildGroup"></div>
+
+    <h2>Language</h2>
+    <div class="radio-group" id="langGroup"></div>
+
+    <div class="grid2">
+      <div class="field">
+        <label>Spring Boot Version</label>
+        <select id="bootVersion"></select>
+      </div>
+      <div class="field">
+        <label>Java Version</label>
+        <select id="javaVersion"></select>
+      </div>
+    </div>
+
+    <h2>Project Metadata</h2>
+    <div class="grid2">
+      <div class="field">
+        <label>Group</label>
+        <input type="text" id="groupId" value="com.example" oninput="updatePkg()" />
+      </div>
+      <div class="field">
+        <label>Artifact</label>
+        <input type="text" id="artifactId" value="demo" oninput="onArtifactChange()" />
+      </div>
+      <div class="field">
+        <label>Name</label>
+        <input type="text" id="projName" value="demo" />
+      </div>
+      <div class="field">
+        <label>Package Name</label>
+        <input type="text" id="packageName" value="com.example.demo" />
+      </div>
+    </div>
+    <div class="field">
+      <label>Description</label>
+      <input type="text" id="description" value="Demo project for Spring Boot" />
+    </div>
+
+    <div class="grid2">
+      <div>
+        <h2>Packaging</h2>
+        <div class="radio-group" id="packagingGroup"></div>
+      </div>
+      <div>
+        <h2>Config Format</h2>
+        <div class="radio-group" id="configGroup"></div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="field">
+        <label>Output Directory (for Generate to Disk)</label>
+        <input type="text" id="outputDir" value="." />
+      </div>
+      <div class="field">
+        <label>Engine Mode</label>
+        <select id="genMode">
+          <option value="hybrid">Hybrid (Online + Offline fallback)</option>
+          <option value="offline">Offline (Instant &lt;1ms)</option>
+          <option value="online">Online (start.spring.io)</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Dependencies</h2>
+    <input type="text" id="depSearch" placeholder="Search dependencies (web, jpa, security, postgres, redis...)" oninput="renderDeps()" />
+    <div class="selected-pills" id="selectedPills"></div>
+    <div class="dep-list" id="depList"></div>
+  </section>
+</main>
+
+<div class="actions">
+  <div class="status" id="statusBar">Ready</div>
+  <div style="display:flex; gap:10px;">
+    <button class="btn" onclick="openPreview()">Explore / Preview</button>
+    <button class="btn" onclick="downloadZip()">Download ZIP</button>
+    <button class="btn btn-primary" onclick="generateDisk()">Generate to Disk</button>
+  </div>
+</div>
+
+<div class="modal" id="previewModal" onclick="if(event.target===this) closePreview()">
+  <div class="modal-box">
+    <div class="modal-head">
+      <strong>Project Explorer (Instant Local Preview)</strong>
+      <button class="btn" onclick="closePreview()">Close</button>
+    </div>
+    <div class="modal-body">
+      <div class="file-tree" id="fileTree"></div>
+      <pre id="fileContent"></pre>
+    </div>
+  </div>
+</div>
+
+<script>
+let meta = { boot_versions: [], java_versions: [], dependencies: [] };
+let state = {
+  build_tool: "maven",
+  language: "java",
+  packaging: "jar",
+  config_format: "properties",
+  dependencies: ["web"]
+};
+
+const BUILD_OPTS = [["maven","Maven"], ["gradle-groovy","Gradle - Groovy"], ["gradle-kotlin","Gradle - Kotlin"]];
+const LANG_OPTS = [["java","Java"], ["kotlin","Kotlin"], ["groovy","Groovy"]];
+const PKG_OPTS = [["jar","Jar"], ["war","War"]];
+const CFG_OPTS = [["properties","Properties"], ["yaml","YAML"]];
+
+function renderChips(elId, opts, key) {
+  const el = document.getElementById(elId);
+  el.innerHTML = opts.map(([val, label]) =>
+    `<button type="button" class="chip ${state[key]===val?'active':''}" onclick="setOpt('${key}','${val}')">${label}</button>`
+  ).join("");
+}
+function setOpt(key, val) {
+  state[key] = val;
+  renderAllChips();
+}
+function renderAllChips() {
+  renderChips("buildGroup", BUILD_OPTS, "build_tool");
+  renderChips("langGroup", LANG_OPTS, "language");
+  renderChips("packagingGroup", PKG_OPTS, "packaging");
+  renderChips("configGroup", CFG_OPTS, "config_format");
+}
+function onArtifactChange() {
+  const a = document.getElementById("artifactId").value;
+  document.getElementById("projName").value = a;
+  updatePkg();
+}
+function updatePkg() {
+  const g = document.getElementById("groupId").value.replace(/\.+$/, "");
+  const a = document.getElementById("artifactId").value.replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
+  document.getElementById("packageName").value = a ? `${g}.${a}` : g;
+}
+function toggleDep(id) {
+  const idx = state.dependencies.indexOf(id);
+  if (idx >= 0) state.dependencies.splice(idx, 1);
+  else state.dependencies.push(id);
+  renderDeps();
+}
+function renderDeps() {
+  const q = document.getElementById("depSearch").value.trim().toLowerCase();
+  const terms = q ? q.split(/\s+/) : [];
+  const filtered = meta.dependencies.filter(d => {
+    if (!terms.length) return true;
+    const hay = `${d.id} ${d.name} ${d.group} ${d.description}`.toLowerCase();
+    return terms.every(t => hay.includes(t));
+  });
+  document.getElementById("selectedPills").innerHTML = state.dependencies.map(id =>
+    `<span class="pill">${id} <button onclick="toggleDep('${id}')">&times;</button></span>`
+  ).join("");
+  document.getElementById("depList").innerHTML = filtered.map(d => {
+    const sel = state.dependencies.includes(d.id);
+    return `<div class="dep-item ${sel?'selected':''}" onclick="toggleDep('${d.id}')">
+      <div>
+        <div class="dep-name">${d.name} <span style="color:var(--muted);font-weight:400;">(${d.id})</span></div>
+        <div class="dep-desc">${d.description}</div>
+      </div>
+      <span class="dep-group">${d.group}</span>
+    </div>`;
+  }).join("");
+}
+function buildPayload() {
+  return {
+    build_tool: state.build_tool,
+    language: state.language,
+    boot_version: document.getElementById("bootVersion").value,
+    group_id: document.getElementById("groupId").value,
+    artifact_id: document.getElementById("artifactId").value,
+    name: document.getElementById("projName").value,
+    description: document.getElementById("description").value,
+    package_name: document.getElementById("packageName").value,
+    packaging: state.packaging,
+    java_version: document.getElementById("javaVersion").value,
+    config_format: state.config_format,
+    dependencies: state.dependencies,
+    output_dir: document.getElementById("outputDir").value || ".",
+    mode: document.getElementById("genMode").value
+  };
+}
+function applyMeta(data) {
+  meta = data;
+  document.getElementById("metaSource").textContent = `${data.dependencies.length} deps · ${data.source}`;
+  document.getElementById("bootVersion").innerHTML = data.boot_versions.map(v =>
+    `<option value="${v}" ${v===data.default_boot_version?'selected':''}>${v}</option>`
+  ).join("");
+  document.getElementById("javaVersion").innerHTML = data.java_versions.map(v =>
+    `<option value="${v}" ${v===data.default_java_version?'selected':''}>${v}</option>`
+  ).join("");
+  renderDeps();
+}
+async function loadMetadata() {
+  const res = await fetch("/api/metadata");
+  applyMeta(await res.json());
+}
+async function syncMetadata() {
+  setStatus("Syncing with start.spring.io...");
+  const res = await fetch("/api/sync", { method: "POST" });
+  const data = await res.json();
+  if (res.ok) {
+    applyMeta(data);
+    setStatus(`Synced ${data.dependencies.length} dependencies from start.spring.io`);
+  } else {
+    setStatus(`Sync error: ${data.error}`);
+  }
+}
+async function generateDisk() {
+  setStatus("Generating project...");
+  const res = await fetch("/api/generate", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(buildPayload())
+  });
+  const data = await res.json();
+  if (res.ok) {
+    setStatus(`Generated ${data.target_dir} (${data.file_count} files) in ${data.elapsed_ms}ms via ${data.used_mode}`);
+  } else {
+    setStatus(`Error: ${data.error}`);
+  }
+}
+async function downloadZip() {
+  setStatus("Preparing ZIP...");
+  const payload = buildPayload();
+  const res = await fetch("/api/download", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+  if (!res.ok) {
+    const err = await res.json();
+    setStatus(`Error: ${err.error}`);
+    return;
+  }
+  const blob = await res.blob();
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${payload.artifact_id || "demo"}.zip`;
+  a.click();
+  setStatus(`Downloaded ${a.download}`);
+}
+async function openPreview() {
+  const res = await fetch("/api/preview", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(buildPayload())
+  });
+  const files = await res.json();
+  const tree = document.getElementById("fileTree");
+  tree.innerHTML = files.map((f, i) =>
+    `<button class="file-btn ${i===0?'active':''}" onclick="showFile(${i})">${f.path}</button>`
+  ).join("");
+  window.__previewFiles = files;
+  if (files.length) document.getElementById("fileContent").textContent = files[0].content;
+  document.getElementById("previewModal").classList.add("open");
+}
+function showFile(idx) {
+  document.querySelectorAll(".file-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
+  document.getElementById("fileContent").textContent = window.__previewFiles[idx].content;
+}
+function closePreview() {
+  document.getElementById("previewModal").classList.remove("open");
+}
+function setStatus(msg) {
+  document.getElementById("statusBar").textContent = msg;
+}
+renderAllChips();
+loadMetadata();
+</script>
+</body>
+</html>

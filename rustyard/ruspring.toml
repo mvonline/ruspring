@@ -1,0 +1,5 @@
+# Submit this file as `registry/apps/ruspring.toml` in https://github.com/rustyardorg/rustyard
+name = "ruspring"
+repository = "https://github.com/mvonline/ruspring"
+alternatives_to = ["spring-cli", "start.spring.io"]
+category = "development"
