@@ -1,12 +1,29 @@
-# ruspring
+<div align="center">
+  <img src="assets/logo.jpg" alt="ruspring logo" width="128" />
+  <h1>ruspring</h1>
+  <p><strong>Blazing-fast, lightweight Spring Boot project generator written in Rust</strong><br/>CLI · Interactive TUI · Embedded Web UI · Native Desktop GUI</p>
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Rust](https://img.shields.io/badge/Built%20with-Rust-orange.svg)](https://www.rust-lang.org/)
-[![Platforms](https://img.shields.io/badge/Platforms-Linux%20%7C%20macOS%20%7C%20Windows-blue.svg)](https://github.com/mvonline/ruspring/releases)
+  <p>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-6db33f.svg?style=flat-square" alt="License: MIT" /></a>
+    <a href="https://www.rust-lang.org/"><img src="https://img.shields.io/badge/Rust-1.85+-DE6B2C.svg?style=flat-square&logo=rust&logoColor=white" alt="Rust" /></a>
+    <a href="https://spring.io/projects/spring-boot"><img src="https://img.shields.io/badge/Spring%20Boot-Initializr-6DB33F.svg?style=flat-square&logo=springboot&logoColor=white" alt="Spring Boot" /></a>
+    <a href="https://github.com/mvonline/ruspring/releases"><img src="https://img.shields.io/github/v/release/mvonline/ruspring?style=flat-square&color=blue" alt="GitHub Release" /></a>
+    <a href="https://github.com/mvonline/ruspring/releases"><img src="https://img.shields.io/badge/Platforms-Linux%20%7C%20macOS%20%7C%20Windows-2ea44f.svg?style=flat-square" alt="Platforms" /></a>
+    <a href="https://rustyard.store"><img src="https://img.shields.io/badge/Rustyard-Ready-f74c00.svg?style=flat-square" alt="Rustyard" /></a>
+  </p>
+</div>
 
-**`ruspring`** is a blazing-fast, lightweight Spring Boot project generator written in Rust — a single cross-platform binary providing a **CLI**, **Interactive TUI**, **Embedded Web UI**, and **Native Desktop GUI**.
+Think of **`ruspring`** as [start.spring.io](https://start.spring.io) compiled into one fast native binary with an instant `<1ms` offline fallback engine.
 
-Think of it as [start.spring.io](https://start.spring.io) compiled into one fast native binary with an instant offline fallback engine.
+---
+
+## Screenshots
+
+### Embedded Web UI (`ruspring web`)
+![ruspring Web UI](assets/screenshot-web.png)
+
+### Interactive TUI (`ruspring` / `ruspring tui`)
+![ruspring Interactive TUI](assets/screenshot-tui.svg)
 
 ---
 
@@ -176,4 +193,9 @@ ruspring gui
 
 ## License
 
-MIT License — see [LICENSE](LICENSE) for details.
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for full details.
+
+```text
+MIT License — Copyright (c) 2026 ruspring contributors
+Free to use, modify, distribute, and publish commercially or privately.
+```

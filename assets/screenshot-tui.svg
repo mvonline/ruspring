@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="620" viewBox="0 0 1120 620">
+  <defs>
+    <style>
+      .mono { font-family: "JetBrains Mono", "Fira Code", "SFMono-Regular", Consolas, monospace; font-size: 14px; }
+      .bold { font-weight: 700; }
+      .green { fill: #6db33f; }
+      .cyan { fill: #58a6ff; }
+      .gray { fill: #8b949e; }
+      .dim { fill: #484f58; }
+      .white { fill: #e6edf3; }
+      .black { fill: #0d1117; }
+    </style>
+  </defs>
+  <!-- Terminal window frame -->
+  <rect width="1120" height="620" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+  <!-- Titlebar -->
+  <rect width="1120" height="36" rx="12" fill="#161b22"/>
+  <rect y="24" width="1120" height="12" fill="#161b22"/>
+  <circle cx="22" cy="18" r="6" fill="#ff5f56"/>
+  <circle cx="42" cy="18" r="6" fill="#ffbd2e"/>
+  <circle cx="62" cy="18" r="6" fill="#27c93f"/>
+  <text x="560" y="23" text-anchor="middle" class="mono gray" font-size="13">ruspring — Interactive TUI</text>
+
+  <!-- Header box -->
+  <rect x="16" y="48" width="1088" height="44" rx="4" fill="none" stroke="#484f58" stroke-width="1.2"/>
+  <rect x="28" y="60" width="90" height="20" rx="2" fill="#6db33f"/>
+  <text x="36" y="75" class="mono bold black"> ruspring </text>
+  <text x="128" y="75" class="mono white">Spring Boot Initializr  |  </text>
+  <text x="360" y="75" class="mono green">Tab</text>
+  <text x="387" y="75" class="mono white">: Switch  </text>
+  <text x="470" y="75" class="mono green">Ctrl+G</text>
+  <text x="522" y="75" class="mono white">: Generate  </text>
+  <text x="622" y="75" class="mono green">Ctrl+P</text>
+  <text x="674" y="75" class="mono white">: Preview  </text>
+  <text x="765" y="75" class="mono green">Ctrl+S</text>
+  <text x="817" y="75" class="mono white">: Sync  </text>
+  <text x="884" y="75" class="mono green">Esc</text>
+  <text x="911" y="75" class="mono white">: Quit</text>
+
+  <!-- Left panel: Project Configuration -->
+  <rect x="16" y="102" width="516" height="448" rx="4" fill="none" stroke="#6db33f" stroke-width="1.4"/>
+  <rect x="28" y="94" width="388" height="16" fill="#0d1117"/>
+  <text x="32" y="107" class="mono green"> Project Configuration (←/→ cycle, type to edit) </text>
+
+  <g class="mono" transform="translate(32, 134)">
+    <text y="0" class="gray">Build Tool    </text>
+    <rect x="120" y="-14" width="110" height="20" rx="2" fill="#6db33f"/>
+    <text x="124" y="0" class="bold black">&lt; Maven &gt;</text>
+
+    <text y="32" class="gray">Language      </text><text x="124" y="32" class="white">&lt; Java &gt;</text>
+    <text y="64" class="gray">Spring Boot   </text><text x="124" y="64" class="white">&lt; 4.2.1 &gt;</text>
+    <text y="96" class="gray">Java Version  </text><text x="124" y="96" class="white">&lt; 21 &gt;</text>
+    <text y="128" class="gray">Packaging     </text><text x="124" y="128" class="white">&lt; Jar &gt;</text>
+    <text y="160" class="gray">Config        </text><text x="124" y="160" class="white">&lt; Properties &gt;</text>
+    <text y="192" class="gray">Group ID      </text><text x="124" y="192" class="white">com.example</text>
+    <text y="224" class="gray">Artifact ID   </text><text x="124" y="224" class="white">my-service</text>
+    <text y="256" class="gray">Name          </text><text x="124" y="256" class="white">my-service</text>
+    <text y="288" class="gray">Package       </text><text x="124" y="288" class="white">com.example.myservice</text>
+    <text y="320" class="gray">Output Dir    </text><text x="124" y="320" class="white">.</text>
+    <text y="352" class="gray">Engine Mode   </text><text x="124" y="352" class="white">&lt; Hybrid (Online + Offline fallback) &gt;</text>
+  </g>
+
+  <!-- Right top: Search -->
+  <rect x="544" y="102" width="560" height="44" rx="4" fill="none" stroke="#484f58" stroke-width="1.2"/>
+  <rect x="556" y="94" width="176" height="16" fill="#0d1117"/>
+  <text x="560" y="107" class="mono gray"> Search Dependencies </text>
+  <text x="560" y="130" class="mono gray">Press / or Tab to search dependencies...</text>
+
+  <!-- Right bottom: Dependencies -->
+  <rect x="544" y="156" width="560" height="394" rx="4" fill="none" stroke="#484f58" stroke-width="1.2"/>
+  <rect x="556" y="148" width="388" height="16" fill="#0d1117"/>
+  <text x="560" y="161" class="mono gray"> Dependencies (213) — Space/Enter to toggle </text>
+
+  <g class="mono" transform="translate(560, 188)">
+    <rect x="-8" y="-15" width="538" height="22" rx="2" fill="#21262d"/>
+    <text y="0" class="bold green">[x]</text><text x="34" y="0" class="bold white">Spring Web</text><text x="128" y="0" class="gray"> (web) </text><text x="188" y="0" class="cyan">[Web]</text>
+
+    <text y="30" class="dim">[ ]</text><text x="34" y="30" class="bold white">Spring Reactive Web</text><text x="202" y="30" class="gray"> (webflux) </text><text x="294" y="30" class="cyan">[Web]</text>
+    <text y="60" class="bold green">[x]</text><text x="34" y="60" class="bold white">Spring Data JPA</text><text x="168" y="60" class="gray"> (data-jpa) </text><text x="268" y="60" class="cyan">[SQL]</text>
+    <text y="90" class="bold green">[x]</text><text x="34" y="90" class="bold white">PostgreSQL Driver</text><text x="184" y="90" class="gray"> (postgresql) </text><text x="302" y="90" class="cyan">[SQL]</text>
+    <text y="120" class="bold green">[x]</text><text x="34" y="120" class="bold white">Lombok</text><text x="92" y="120" class="gray"> (lombok) </text><text x="176" y="120" class="cyan">[Developer Tools]</text>
+    <text y="150" class="dim">[ ]</text><text x="34" y="150" class="bold white">Spring Security</text><text x="168" y="150" class="gray"> (security) </text><text x="268" y="150" class="cyan">[Security]</text>
+    <text y="180" class="dim">[ ]</text><text x="34" y="180" class="bold white">Spring Boot Actuator</text><text x="210" y="180" class="gray"> (actuator) </text><text x="310" y="180" class="cyan">[Ops]</text>
+    <text y="210" class="dim">[ ]</text><text x="34" y="210" class="bold white">Spring Data Redis</text><text x="184" y="210" class="gray"> (data-redis) </text><text x="302" y="210" class="cyan">[NoSQL]</text>
+    <text y="240" class="dim">[ ]</text><text x="34" y="240" class="bold white">Spring for Apache Kafka</text><text x="234" y="240" class="gray"> (kafka) </text><text x="310" y="240" class="cyan">[Messaging]</text>
+    <text y="270" class="dim">[ ]</text><text x="34" y="270" class="bold white">Validation</text><text x="126" y="270" class="gray"> (validation) </text><text x="242" y="270" class="cyan">[I/O]</text>
+    <text y="300" class="dim">[ ]</text><text x="34" y="300" class="bold white">Flyway Migration</text><text x="176" y="300" class="gray"> (flyway) </text><text x="260" y="300" class="cyan">[SQL]</text>
+    <text y="330" class="dim">[ ]</text><text x="34" y="330" class="bold white">Docker Compose Support</text><text x="226" y="330" class="gray"> (docker-compose) </text><text x="372" y="330" class="cyan">[Developer Tools]</text>
+  </g>
+
+  <!-- Status bar -->
+  <rect x="16" y="560" width="1088" height="44" rx="4" fill="none" stroke="#484f58" stroke-width="1.2"/>
+  <rect x="28" y="552" width="160" height="16" fill="#0d1117"/>
+  <text x="32" y="565" class="mono gray"> Selected deps (4) </text>
+  <text x="32" y="587" class="mono white">OK! Created ./my-service (6 files) in 0ms via offline (local engine)</text>
+</svg>
