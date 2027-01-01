@@ -9,7 +9,7 @@
     <a href="https://spring.io/projects/spring-boot"><img src="https://img.shields.io/badge/Spring%20Boot-Initializr-6DB33F.svg?style=flat-square&logo=springboot&logoColor=white" alt="Spring Boot" /></a>
     <a href="https://github.com/mvonline/ruspring/releases"><img src="https://img.shields.io/github/v/release/mvonline/ruspring?style=flat-square&color=blue" alt="GitHub Release" /></a>
     <a href="https://github.com/mvonline/ruspring/releases"><img src="https://img.shields.io/badge/Platforms-Linux%20%7C%20macOS%20%7C%20Windows-2ea44f.svg?style=flat-square" alt="Platforms" /></a>
-    <a href="https://rustyard.store"><img src="https://img.shields.io/badge/Rustyard-Ready-f74c00.svg?style=flat-square" alt="Rustyard" /></a>
+    <a href="https://rustyard.store/apps/ruspring/"><img src="https://rustyard.store/badge.svg" alt="Listed on Rustyard" /></a>
   </p>
 </div>
 
