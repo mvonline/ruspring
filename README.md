@@ -15,6 +15,21 @@
 
 Think of **`ruspring`** as [start.spring.io](https://start.spring.io) compiled into one fast native binary with an instant `<1ms` offline fallback engine.
 
+**What it does:** generates ready-to-run Spring Boot projects (Maven/Gradle, Java/Kotlin/Groovy) from one native binary — no JVM, Node.js or Electron needed to run the generator. Use it interactively, from scripts, in a local web UI, or as a desktop app.
+
+**Quick start:**
+
+```bash
+rustyard install ruspring        # install via Rustyard
+ruspring                          # interactive TUI
+ruspring new my-service -b maven -l java -j 21 -d web,data-jpa,postgresql
+ruspring new my-api --offline -b gradle-kotlin -l kotlin -d web,security
+ruspring web --port 8080          # embedded web UI
+ruspring gui                      # native desktop GUI
+```
+
+Full installation and usage are documented below.
+
 ---
 
 ## Screenshots

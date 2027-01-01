@@ -5,6 +5,7 @@ edition = "2024"
 description = "Blazing-fast, lightweight Spring Boot project generator (CLI, TUI, Web UI & Desktop GUI) with online start.spring.io + offline template engine"
 license = "MIT"
 repository = "https://github.com/mvonline/ruspring"
+homepage = "https://rustyard.store/apps/ruspring/"
 readme = "README.md"
 keywords = ["spring-boot", "initializr", "cli", "tui", "generator"]
 categories = ["command-line-utilities", "development-tools"]
